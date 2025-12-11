@@ -1,0 +1,78 @@
+
+<div class="center">
+    <strong>Welcome to Healthcare ClaimSubmission</strong>
+</div>
+<div class="container">
+  <p class="moving-text">Welcome to ClaimSubmission Login Page</p>
+  <style>
+    .moving-text:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(100%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .moving-text {
+        animation: marquee 15s linear infinite;
+      }
+    }
+  </style>
+  <form  [formGroup]="f" (ngSubmit)="login()">
+    <div class="row g-0">
+      <div class="col text-center p-28 mb-3 bg-light">
+        <span class="fs-3">Login</span>
+      </div>
+    </div>
+    <div class="alert alert-danger" *ngIf="f.errors">The username and password is invalid..</div>
+    <div class="form-group">
+
+      <label class="required" for="username">User Name</label>
+      <input type="text" name="username" id="username" placeholder="Enter your username" class="form-control"
+        formControlName="username">
+      <div class="text-danger" *ngIf="(user.touched || user.dirty) && user.invalid">
+        <div class="text-danger" *ngIf="user.errors?.['required']">username is required</div>
+        <div class="text-danger" *ngIf="user.errors?.['minlength']">username contains 6 characters.</div>
+        <div class="text-danger" *ngIf="user.errors?.['cannotContainSpace']">username should not contain spaces.</div>
+      </div>
+
+    </div>
+
+    <div class="form-group">
+
+      <label class="required" for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="Enter your password" class="form-control"
+        formControlName="password">
+      <div class="text-danger" *ngIf="(pass.touched || pass.dirty) && pass.invalid">
+        <div class="text-danger" *ngIf="pass.errors?.['required']">password is required</div>
+        <div class="text-danger" *ngIf="pass.errors?.['minlength']">password length should be between 8 to 15</div>
+        <div class="text-danger" *ngIf="pass.errors?.['maxlength']">password length should be between 8 to 15</div>
+        <div class="text-danger" *ngIf="pass.errors?.['cannotContainSpaces']">password should not contain spaces.</div>
+        <div class="text-danger" *ngIf="pass.errors?.['pattern']">shoud contain atleast 1 lowercase,1 uppercase,1 number and specialcharacter</div>
+      </div>
+
+    </div>
+
+    <p>New User? <a href="http://localhost:4200/customer/create">Register</a> here</p>
+
+
+    <button class="btn btn-primary" type="submit">LOGIN</button>
+    <button class="btn btn-danger" type="button" (click)="cancel()">Cancel</button>
+
+
+  </form>
+  <footer>
+    <div class="text-center p-4">
+      © 2022 Copyright:
+      <a class="text-reset fw" href="https://be.cognizant.com/">cognizant.com</a>
+    </div>
+  </footer>
+
+</div>

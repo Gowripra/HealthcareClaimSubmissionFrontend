@@ -1,0 +1,22 @@
+.col-sm-4{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 350px;
+}
+.form-control{
+  line-height: normal;
+}
+#txtbox{
+  width: 250px;
+}
+caption{
+  text-align: center;
+  align-items: center;
+  color: blue;
+}
+/*#butt{
+  text-align: right;
+  display: flex;
+  float: right;
+}*/

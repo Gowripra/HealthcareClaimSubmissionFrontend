@@ -1,0 +1,144 @@
+<div class="card-box">
+  <form [formGroup]="register" (ngSubmit)="SaveCustomer()" *ngIf="showform">
+    <div class="center">
+      <strong>Add Customer/Register Here..</strong>
+    </div>
+    <button class="btn btn-dark" type="button" (click)="back()">GoBack</button>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="membername">Member Name</label>
+          <input type="text" id="name" class="form-control" formControlName="memberName" autocomplete="off" />
+          <span *ngIf="memberName && memberName.invalid && memberName.touched" class="error">Please enter data</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="mobile">Mobile</label>
+          <input type="text" id="mobile" class="form-control" formControlName="mobile" autocomplete="off" />
+          <div class="alert alert-danger" *ngIf="(mobile.touched || mobile.dirty) && mobile.invalid">
+            <div class="alert alert-danger" *ngIf="mobile.errors?.['required']">mobile should not be empty</div>
+            <div class="alert alert-danger" *ngIf="mobile.errors?.['pattern']">please enter valid mobile number</div>
+            <div class="alert alert-danger" *ngIf="mobile.errors?.['maxlength']">mobile number should be 10 digits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="email">Email ID</label>
+          <input type="email" id="email" class="form-control" formControlName="emailId" autocomplete="off" />
+          <div class="alert alert-danger" *ngIf="(emailId.touched || emailId.dirty) && emailId.invalid">
+            <div class="alert alert-danger" *ngIf="emailId.errors?.['required']">eamilId is required</div>
+            <div class="alert alert-danger" *ngIf="emailId.errors?.['email']">enter proper email address</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" class="form-control" formControlName="memberaddress" autocomplete="off" />
+          <div class="alert alert-danger"
+            *ngIf="(memberaddress.touched || memberaddress.dirty) && memberaddress.invalid">
+            <div class="alert alert-danger" *ngIf="memberaddress.errors?.['required']">memberaddress is required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" class="form-control" formControlName="age" autocomplete="off" />
+          <div class="alert alert-danger" *ngIf="(age.touched || age.dirty) && age.invalid">
+            <div class="alert alert-danger" *ngIf="age.errors?.['required']">age is required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="sex">Sex</label>
+          <select name="sex" class="form-control" formControlName="sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="others">Others</option>
+            <option value="not">Not to disclose</option>
+          </select>
+          <div class="alert alert-danger" *ngIf="(sex.touched || sex.dirty) && sex.invalid">
+            <div class="alert alert-danger" *ngIf="sex.errors?.['required']">sex field is required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="status">Marital Status</label>
+          <select name="maritalstatus" class="form-control" formControlName="maritalStatus">
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+            <option value="divorced">Divorced</option>
+            <option value="others">Others</option>
+          </select>
+          <div class="alert alert-danger"
+            *ngIf="(maritalStatus.touched || maritalStatus.dirty) && maritalStatus.invalid">
+            <div class="alert alert-danger" *ngIf="maritalStatus.errors?.['required']">status is required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="form-control" formControlName="userId" autocomplete="off" />
+          <div class="alert alert-danger" *ngIf="(userId.touched || userId.dirty) && userId.invalid">
+            <div class="alert alert-danger" *ngIf="userId.errors?.['required']">userId is required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-6">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" formControlName="memberPassword"
+            autocomplete="off" />
+          <div class="alert alert-danger"
+            *ngIf="(memberPassword.touched || memberPassword.dirty) && memberPassword.invalid">
+            <div class="alert alert-danger" *ngIf="memberPassword.errors?.['required']">password is required</div>
+            <div class="text-danger" *ngIf="memberPassword.errors?.['minlength']">password length should be between 8 to 15</div>
+            <div class="text-danger" *ngIf="memberPassword.errors?.['maxlength']">password length should be between 8 to 15</div>
+            <div class="text-danger" *ngIf="memberPassword.errors?.['pattern']">shoud contain atleast 1 lowercase,1 uppercase,1 number and specialcharacter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="offset-lg-3 col-lg-2">
+        <br>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Submit</button>
+        </div>
+      </div>
+      <div class="offset-lg-3 col-lg-2">
+        <br>
+        <div class="form-group">
+          <button type="button" (click)="cancel()" class="btn btn-danger btn-lg btn-block">Cancel</button>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <br>
+        <span class={{messageclass}}>{{message}}</span>
+      </div>
+    </div>
+  </form>
+
+</div>

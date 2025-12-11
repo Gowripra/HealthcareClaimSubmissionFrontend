@@ -1,0 +1,23 @@
+.center{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.toolbar{
+    background-color: blue;
+}
+.menulink{
+    color: white;
+}
+img{
+    height: 500px;
+    width: 250px;
+    
+}
+#left{
+    text-align: left;
+}
+.source{
+    text-align: center;
+}

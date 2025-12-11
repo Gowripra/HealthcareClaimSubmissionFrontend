@@ -1,0 +1,66 @@
+<div class="card-box">
+  <div class="row">
+    <div class="col-sm-4">
+
+      <a routerLink="create" id="addbtn" class="btn btn-success btn-rounded">AddNew</a>
+      <button id="butt" class="btn btn-dark" type="button" (click)="back()"  style="position:absolute;right:35px">LOGOUT</button>
+      <div class="form-group">
+        <label for="searchhere">Search:</label>
+        <input  type="text" class="form-control" name="search" id="txtbox" [(ngModel)]="searchText" autocomplete="off"
+          placeholder="Enter your search here....">
+      </div>
+      
+    </div>
+  </div>
+  <br>
+
+  <div class="row">
+    <div class="table-responsive">
+
+      <table class="table table-bordered" id="datatable" role="grid">
+        <caption>User's Details Fetched...</caption>
+        <thead class="bg-primary text-white">
+          <tr role="row">
+            <th id="1">Member Id</th>
+            <th id="2">Member Name</th>
+            <th id="3">Mobile</th>
+            <th id="4">Email ID</th>
+            <th id="5">Address</th>
+            <th id="6">Age</th>
+            <th id="7">Sex</th>
+            <th id="8">Marital Status</th>
+            <th id="9">Username</th>
+           
+            
+            <th id="11">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of customerdata | filter:searchText | paginate:{itemsPerPage:5,currentPage:p}">
+            <td>{{item.memberId}}</td>
+            <td>{{item.memberName}}</td>
+            <td>{{item.mobile}}</td>
+            <td>{{item.emailId}}</td>
+            <td>{{item.memberaddress}}</td>
+            <td>{{item.age}}</td>
+            <td>{{item.sex}}</td>
+            <td>{{item.maritalStatus}}</td>
+            <td>{{item.userId}}</td>
+            
+            
+            <td><button routerLink="Edit/{{item.memberId}}" class="btn btn-primary">Edit</button> | <button
+                (click)="Delete(item.memberId)" class="btn btn-danger">Delete</button> | <button routerLink="claim/{{item.userId}}/{{item.memberName}}" class="btn btn-success">Submit Claim</button>
+              </td>
+          </tr>
+          <tr>
+            <pagination-controls class="pagination" (pageChange)="p=$event"></pagination-controls>
+          </tr>
+
+
+        </tbody>
+      </table>
+
+
+    </div>
+  </div>
+</div>

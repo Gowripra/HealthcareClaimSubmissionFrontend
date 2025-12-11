@@ -1,0 +1,58 @@
+<div class="container">
+    <h2>..Welcome {{claimname}}</h2>
+    <form class="border p-3 rounded-3" [formGroup]="claim" (ngSubmit)="onsubmit()">
+        <div class="row g-0">
+            <div class="col text-center p-28 mb-3 bg-light">
+                <span class="fs-3">Submit your claim here.</span>
+            </div>
+        </div>
+        <div class="alert alert-danger" *ngIf="claim.errors">Please fill required fields..</div>
+       <div class="form-group">
+            <label class="required" for="claimtype">Claim Type:</label>
+            <select class="form-control" name="claimtype" formControlName="claimType">
+                <option value="vision">Vision</option>
+                <option value="dental">Dental</option>
+                <option value="medical">Medical</option>
+            </select>
+            <div class="alert alert-danger" *ngIf="(claimType.touched || claimType.dirty) && claimType.invalid">
+                <div class="alert alert-danger" *ngIf="claimType.errors?.['required']">claim type is required</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="required" for="treatmentname">Treatment Name:</label>
+            <input type="text" name="treatmentname" id="treatmentname" placeholder="Enter your treatmentname" class="form-control" formControlName="treatmentName">
+            <div class="alert alert-danger" *ngIf="(treatmentName.touched || treatmentName.dirty) && treatmentName.invalid">
+                <div class="alert alert-danger" *ngIf="treatmentName.errors?.['required']">treatment name is required</div>
+            </div>
+        </div>
+       <div class="form-group">
+            <label class="required" for="totalexpenses">Total Expenses:</label>
+            <input type="text" name="totalexpenses" id="totalexpenses" placeholder="Enter your totalexpenses" class="form-control" formControlName="totalExpenses" (change)="totalExpense($event)" [(ngModel)]="expense">
+            <div class="alert alert-danger" *ngIf="(totalExpenses.touched || totalExpenses.dirty) && totalExpenses.invalid">
+                <div class="alert alert-danger" *ngIf="totalExpenses.errors?.['required']">total expenses amount should not be empty</div>
+                <div class="alert alert-danger" *ngIf="totalExpenses.errors?.['pattern']">only numeric values are accepted..</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="required" for="Claimingamt">Claiming Amount:</label>
+            <input type="text" name="Claimingamt" id="Claimingamt" placeholder="Enter your claimingamt" class="form-control" formControlName="claimingAmt" (change)="totalClaim($event)" [(ngModel)]="claiming">
+            <div class="alert alert-danger" *ngIf="(claimingAmt.touched || claimingAmt.dirty) && claimingAmt.invalid">
+                <div class="alert alert-danger" *ngIf="claimingAmt.errors?.['required']">claiming amount should not be empty</div>
+                <div class="alert alert-danger" *ngIf="claimingAmt.errors?.['pattern']">it shoud be numeric..</div>
+                <div class="alert alert-danger" *ngIf="claimingAmt.errors?.['max']">Amount less than total expense</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="required" for="claimedamt">Claimed Amount:</label>
+            <input type="text" name="claimedamt" id="claimedamt" placeholder="Enter your claimedamt" class="form-control" formControlName="claimedAmt">
+            <div class="alert alert-danger" *ngIf="(claimedAmt.touched || claimedAmt.dirty) && claimedAmt.invalid">
+                <div class="alert alert-danger" *ngIf="claimedAmt.errors?.['required']">claimed amount should not be empty</div>
+                <div class="alert alert-danger" *ngIf="claimedAmt.errors?.['pattern']">you have to enter numeric value</div>
+                <div class="alert alert-danger" *ngIf="claimedAmt.errors?.['max']">Amount less than claimingAmt</div>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit</button>
+        <button class="btn btn-success" type="reset" (click)="clear()">Reset</button>
+        <button class="btn btn-dark" type="button" (click)="back()">Back</button>
+    </form>
+</div>
